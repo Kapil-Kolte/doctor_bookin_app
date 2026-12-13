@@ -11,7 +11,11 @@ Clinic booking app.
 
 **Stack:** Next.js, Supabase (Postgres), deployed on Vercel.
 
-No code exists yet. Don't build anything until the owner approves a plan (see Workflow).
+Version one (patient booking page) is built. The double-booking guarantee lives in `supabase/migrations/` (unique constraint on `appointments.slot_start`; the table is locked and reachable only through the `get_booked_slots` / `book_slot` functions).
+
+Staff queue lives at `/staff`, behind Supabase Auth (public sign-up off). Being signed in is not enough: the user must be in the `staff` table. Patient names and phones are readable only through `get_today_queue` / `set_appointment_status`, which check `is_staff()` in the database. Staff accounts are created with `scripts/add-staff.mjs` (service-role key from the terminal only, never `.env.local`).
+
+Commands: `npm run dev`, `npm test` (unit), `npx supabase start` then `npm run db:test` (database guarantees, local only). Needs Node 22+.
 
 ## Workflow rules
 

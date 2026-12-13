@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+/* Readable base size on phones. */
+html {
+  font-size: 18px;
+}
